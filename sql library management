@@ -1,0 +1,57 @@
+-- My First Library Management Project
+-- Database: SQLite
+-- This project stores books, members, and borrowing records.
+
+PRAGMA foreign_keys = ON;
+
+-- 1. Create tables
+CREATE TABLE IF NOT EXISTS books (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS members (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS loans (
+    id INTEGER PRIMARY KEY,
+    book_id INTEGER REFERENCES books(id),
+    member_id INTEGER REFERENCES members(id),
+    status TEXT NOT NULL DEFAULT 'Borrowed'
+);
+
+-- 2. Add sample data
+INSERT INTO books (title, author) VALUES ('Python Basics', 'Author A');
+INSERT INTO books (title, author) VALUES ('Learning SQL', 'Author B');
+INSERT INTO books (title, author) VALUES ('Web Basics', 'Author C');
+
+INSERT INTO members (name) VALUES ('Alex');
+INSERT INTO members (name) VALUES ('Sam');
+
+-- Book 1 is borrowed by member 1.
+-- These IDs assume you are using a fresh database.
+INSERT INTO loans (book_id, member_id) VALUES (1, 1);
+
+-- 3. View all books
+SELECT * FROM books;
+
+-- 4. Search for a book
+SELECT * FROM books WHERE title LIKE '%SQL%';
+
+-- 5. View members
+SELECT * FROM members;
+
+-- 6. View borrowing records with book and member names
+SELECT books.title, members.name, loans.status
+FROM loans
+JOIN books ON loans.book_id = books.id
+JOIN members ON loans.member_id = members.id;
+
+-- 7. Optional practice commands
+-- Remove the two dashes at the start of a line to run it separately.
+-- UPDATE loans SET status = 'Returned' WHERE id = 1;
+-- UPDATE books SET title = 'Python for Beginners' WHERE id = 1;
+-- DELETE FROM members WHERE id = 2;
